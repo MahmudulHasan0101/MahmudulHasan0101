@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="256" viewBox="0 0 900 256" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+<style>
+@keyframes blink{50%{opacity:0}}
+@keyframes pulse{50%{opacity:.3}}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(340px)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.cur{animation:blink 1s steps(1) infinite}
+.live{animation:pulse 1.6s ease-in-out infinite}
+.in{opacity:0;animation:fade .6s ease forwards}
+.bar{transform-box:fill-box;transform-origin:left center;animation:grow 1.2s ease-out both}
+.scan{animation:scan 4s linear infinite}
+</style>
+<linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".7"/><stop offset=".5" stop-color="#6366f1" stop-opacity=".5"/><stop offset="1" stop-color="#10b981" stop-opacity=".6"/></linearGradient>
+<radialGradient id="g1" cx=".15" cy=".1" r=".6"><stop offset="0" stop-color="#3b82f6" stop-opacity=".35"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx=".9" cy=".9" r=".6"><stop offset="0" stop-color="#10b981" stop-opacity=".22"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
+<linearGradient id="txt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+<clipPath id="cl"><rect width="900" height="256" rx="16"/></clipPath>
+</defs>
+<rect width="900" height="256" rx="16" fill="#080c18"/>
+<g clip-path="url(#cl)"><rect width="900" height="256" fill="url(#g1)"/><rect width="900" height="256" fill="url(#g2)"/></g>
+<rect x=".75" y=".75" width="898.5" height="254.5" rx="16" fill="none" stroke="url(#bd)" stroke-width="1.5"/>
+<text x="48" y="52" font-size="24" font-weight="800" fill="#f1f5f9">Selected Work</text><rect x="48.0" y="76" width="804.0" height="150" rx="12" fill="#0b1224" stroke="#1e293b"/><text x="66.0" y="108" font-size="17" font-weight="700" fill="#7dd3fc">OmniDisk</text><text x="66.0" y="134" font-size="12.5" fill="#94a3b8">Local-first app that pools the</text><text x="66.0" y="152" font-size="12.5" fill="#94a3b8">free tiers of Google Drive,</text><text x="66.0" y="170" font-size="12.5" fill="#94a3b8">MEGA, Supabase and more into</text><text x="66.0" y="212" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#64748b">TypeScript  ★ 1</text></svg>
