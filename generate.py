@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Terminal-style GitHub profile generator -> README.md + animated SVGs.
 Needs Python 3.8+. Optional: pip install pillow (for the ASCII avatar)."""
-import io, json, os, sys, textwrap, urllib.request
+import hashlib, io, json, os, sys, textwrap, urllib.request
 from html import escape
 from pathlib import Path
 
@@ -260,27 +260,28 @@ def heatmap_svg(weeks, total):
     return frame(w, h, b)
 
 # ---------- README ----------
-def build_readme(cfg, profile, featured, has_stack, has_heat):
+def build_readme(cfg, profile, featured, has_stack, has_heat, out):
     a = cfg["OUT_DIR"].strip("/")
     login = escape(profile["login"])
     name = escape(cfg["DISPLAY_NAME"] or profile.get("name") or profile["login"])
 
     def img(f, alt):
-        return f'<p align="center"><img src="{a}/{f}" width="100%" alt="{escape(alt)}" /></p>\n'
+        v = hashlib.md5((out / f).read_bytes()).hexdigest()[:8]
+        return f'<p align="center"><img src="{a}/{f}?v={v}" width="100%" alt="{escape(alt)}" /></p>\n'
 
-    out = '<div align="center">\n\n'
-    out += img("terminal.svg", f"{name} - {cfg['ROLE']}")
-    out += img("about.svg", cfg["ABOUT"])
-    out += img("stats.svg", "GitHub stats")
+    out_html = '<div align="center">\n\n'
+    out_html += img("terminal.svg", f"{name} - {cfg['ROLE']}")
+    out_html += img("about.svg", cfg["ABOUT"])
+    out_html += img("stats.svg", "GitHub stats")
     if has_stack:
-        out += img("stack.svg", "Language stack")
+        out_html += img("stack.svg", "Language stack")
     if featured:
-        out += img("projects.svg", "Selected work")
-        out += "<p>" + " · ".join(f'<a href="{r["html_url"]}">{escape(r["name"])}</a>' for r in featured) + "</p>\n"
+        out_html += img("projects.svg", "Selected work")
+        out_html += "<p>" + " · ".join(f'<a href="{r["html_url"]}">{escape(r["name"])}</a>' for r in featured) + "</p>\n"
     if has_heat:
-        out += img("heatmap.svg", "Contribution heatmap")
-    out += f'<p><a href="https://github.com/{login}">github.com/{login}</a></p>\n\n</div>\n'
-    return out
+        out_html += img("heatmap.svg", "Contribution heatmap")
+    out_html += f'<p><a href="https://github.com/{login}">github.com/{login}</a></p>\n\n</div>\n'
+    return out_html
 
 # ---------- main ----------
 def main():
@@ -339,7 +340,7 @@ def main():
         save("projects.svg", projects_svg(featured))
     if weeks:
         save("heatmap.svg", heatmap_svg(weeks, total_contrib))
-    readme_path.write_text(build_readme(cfg, profile, featured, bool(langs), bool(weeks)), encoding="utf-8")
+    readme_path.write_text(build_readme(cfg, profile, featured, bool(langs), bool(weeks), out), encoding="utf-8")
     print("Done ->", readme_path)
 
 if __name__ == "__main__":
