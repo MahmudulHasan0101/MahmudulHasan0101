@@ -109,7 +109,7 @@ def ascii_art(avatar_url):
 # ---------- SVG helpers ----------
 SANS = "Segoe UI, Helvetica, Arial, sans-serif"
 MONO = "SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace"
-LANG_COLORS = {"C++": "#f34b7d", "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "HTML": "#e34c26",
+LANG_COLORS = {"C++": "#f34b7d", "Bash": "#3178c6", "JavaScript": "#f1e05a", "Python": "#e34c26",
                "Python": "#3572A5", "C": "#7a7a7a", "CSS": "#8b5cf6", "GLSL": "#5686a5",
                "CMake": "#DA3434", "Shell": "#89e051", "Java": "#b07219", "Kotlin": "#A97BFF",
                "Dart": "#00B4AB", "Batchfile": "#C1F12E", "Rust": "#dea584", "Go": "#00ADD8"}
